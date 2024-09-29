@@ -17,8 +17,8 @@
   vPlugs-nvtsp = pkgs.vimPlugins.nvim-treesitter-parsers;
 in {
   home.packages = with pkgs; [
-    vscode-extensions.ms-vscode.cpptools
-    vscode-extensions.vadimcn.vscode-lldb
+    #vscode-extensions.ms-vscode.cpptools
+    #vscode-extensions.vadimcn.vscode-lldb
   ];
   programs = {
     neovim = {
@@ -98,11 +98,11 @@ in {
           config = builtins.readFile config/setup/treesitter.lua;
           type = "lua";
         }
-        {
-          plugin = vPlugs.obsidian-nvim;
-          config = builtins.readFile config/setup/obsidian.lua;
-          type = "lua";
-        }
+        #{
+          #plugin = vPlugs.obsidian-nvim;
+          #config = builtins.readFile config/setup/obsidian.lua;
+          #type = "lua";
+        #}
         pkgs.vimPlugins.nvim-treesitter.withAllGrammars
         vPlugs-nvtsp.html
         vPlugs-nvtsp.haskell
@@ -116,7 +116,7 @@ in {
         pkgs.vimPlugins.nvim-treesitter-parsers.markdown
         pkgs.vimPlugins.nvim-treesitter-textobjects
         vPlugs.markdown-preview-nvim
-        vPlugs.markdown-nvim
+#        vPlugs.markdown-nvim
         vPlugs.nvim-tree-lua
         # pkgs.luajitPackages.lua-utils-nvim
         pkgs.lua54Packages.lua-utils-nvim
@@ -185,21 +185,21 @@ in {
           # Updated 07/06/24
           plugin = fromGitHub "a0ae099c7eb926150ee0a126b1dd78086edbe3fc" "main" "apple/pkl-neovim";
         }
-        {
+        #{
           # Updated 07/06/24
-          plugin = fromGitHub "c6bd6d93e4724ac2dc0cae73ebe1d568bf406537" "main" "epwalsh/obsidian.nvim";
-          config = ''
-            require("obsidian").setup({
-              workspaces = {
-                {
-                  name = "Brian2",
-                  path = "~/Obsidian/Brian2",
-                },
-              },
-            })
-          '';
-          type = "lua";
-        }
+          #plugin = fromGitHub "c6bd6d93e4724ac2dc0cae73ebe1d568bf406537" "main" "epwalsh/obsidian.nvim";
+          #config = ''
+            #require("obsidian").setup({
+              #workspaces = {
+                #{
+                  #name = "Brian2",
+                  #path = "~/Obsidian/Brian2",
+                #},
+              #},
+            #})
+          #'';
+          #type = "lua";
+        #}
         (fromGitHub "8843b72822151bb7792f3fdad4b63df0bc1dd4a6" "main" "MattCairns/telescope-cargo-workspace.nvim")
         {
           plugin = pkgs.vimPlugins.oil-nvim;

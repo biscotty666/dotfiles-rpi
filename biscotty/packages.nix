@@ -3,15 +3,8 @@
 {
   nixpkgs.config.allowUnfree = true;
   home.packages = with pkgs; [
-    ccl
+    #ccl
     starship
-    xclip
-    xsel
-    xwayland
-    wayland-protocols
-    wayland-utils
-    wl-clipboard
-    wlroots
     inetutils
     chroma
     # for kitty
@@ -23,7 +16,6 @@
     catimg
     gephi
     ueberzugpp
-    texlive.combined.scheme-full
     pandoc
     zoxide
   ];

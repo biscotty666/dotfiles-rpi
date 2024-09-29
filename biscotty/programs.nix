@@ -17,14 +17,6 @@
       enableZshIntegration = true;
     };
 
-    vscode = {
-      enable = true;
-      extensions = with pkgs.vscode-extensions; [
-        ecmel.vscode-html-css
-      ];
-      enableExtensionUpdateCheck = true;
-    };
-
     lsd = {
       enable = true;
       enableAliases = true;

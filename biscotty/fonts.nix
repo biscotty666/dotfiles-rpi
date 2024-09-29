@@ -10,7 +10,7 @@
     fira-code
     fira-code-symbols
     mplus-outline-fonts.githubRelease
-    google-fonts
+    #google-fonts
     #dina-font
     font-awesome
     ubuntu_font_family

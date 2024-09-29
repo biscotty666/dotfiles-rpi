@@ -6,15 +6,9 @@
     ./yazi.nix
     ./packages.nix
     ./programs.nix
-#    ./gnome.nix
-    ./video.nix
     ./zsh.nix
-    ./nushell.nix
-    ./haskell.nix
-    ./gui.nix
     ./utils.nix
-    ./lf/lf.nix
-    ./services.nix
+#    ./services.nix
     ./vim.nix
     #./kdeconnect.nix
     ./fonts.nix
