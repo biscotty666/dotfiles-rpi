@@ -2,8 +2,8 @@
   description = "Biscotty's Workshop";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/master";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
+    home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -22,18 +22,18 @@
 
   outputs = { self, nixpkgs, home-manager, sops-nix, yazi, ... } @inputs: 
     let
-      system = "x86_64-linux";
+      system = "aarch64-linux";
       lib = nixpkgs.lib;
       pkgs = nixpkgs.legacyPackages.${system};
     in {
-    nixosConfigurations."nixos" = lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [ 
-          ./configuration.nix 
-          sops-nix.nixosModules.sops
-        ];
-      };
+    #nixosConfigurations."nixos" = lib.nixosSystem {
+        #inherit system;
+        #specialArgs = { inherit inputs; };
+        #modules = [ 
+          #./configuration.nix 
+          #sops-nix.nixosModules.sops
+        #];
+      #};
     #homeConfigurations."brian" = home-manager.lib.homeManagerConfiguration {
         #inherit pkgs;
         #modules = [ ./home-brian.nix ];
