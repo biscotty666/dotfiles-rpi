@@ -8,6 +8,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./cachix.nix
+      ./utilities.nix
     ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
@@ -26,17 +28,6 @@
   # Set your time zone.
   time.timeZone = "US/Denver";
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Select internationalisation properties.
-  # i18n.defaultLocale = "en_US.UTF-8";
-  # console = {
-  #   font = "Lat2-Terminus16";
-  #   keyMap = "us";
-  #   useXkbConfig = true; # use xkbOptions in tty.
-  # };
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
@@ -60,26 +51,6 @@
       User = "biscotty";
     };
   };
- 
-#  fileSystems."/mnt/easystore" = {
-#    device = "Vostro:/export/easystore";
-#    fsType = "nfs";
-#  };
-
-  # system.fsPackages = [ pkgs.sshfs ];
-  # fileSystems."/mnt/easystore" = {
-    # device = "biscotty@Vostro:/easystore";
-    # fsType = "sshfs";
-    # options = 
-      # [
-        # "allow_other"
-	# "_netdev"
-	# "x-systemd.automount"
-	# "reconnect"
-	# "ServerAliveInterval=15"
-	# "IdentityFile=/var/secrets/bs-key"
-      # ];
-  # };
  
 
   # Configure keymap in X11
@@ -146,17 +117,19 @@
     sshfs
     pocketbase
     w3m
-    nodejs
-    yarn
-    nodePackages_latest.pnpm
-    nodePackages_latest.tailwindcss
+    helix
     vimPlugins.vim-cpp-enhanced-highlight
     fastfetch
-    redis
+    #redis
     #docker-compose
+neovim
+ripgrep
     btop
     zellij
+    tack
+    nix-output-monitor
     distrobox
+    gh
     podman
     podman-compose
     mariadb
@@ -172,31 +145,17 @@
 
   # List services that you want to enable:
 
-  #services.redis.servers."rpi" = {
-    #enable=true;
-    #port=6379;
-    #openFirewall=true;
-    #bind="192.168.0.238";
-  #};
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-  services.openssh.settings.PasswordAuthentication = true;
-
-  # services.nextcloud = {
-    # enable = true;
-    # package = pkgs.nextcloud27;
-    # hostName = "nextcloud.tld";
-    # database.createLocally = true;
-    # config.adminpassFile = "/var/lib/nextcloud/config/nextcloud";
-    # configureRedis = true;
-    # https = true;
-    # config = {
-      # adminpassFile = "${pkgs.writeText "adminpass" "test123"}";
-    # };
-  # };
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = true;
+      PermitRootLogin = "without-password";
+    };
+  };
 
   services.postgresql = {
     enable = true;
+    package = pkgs.postgresql_18;
     ensureDatabases = [ "mydatabase" ];
     enableTCPIP = true;
     settings.port = 5432;
@@ -238,17 +197,17 @@
     package = pkgs.nginxStable.override { openssl = pkgs.libressl; };
     enable = true;
     virtualHosts = {
-      "biscotty.online" = {
+      "biscotty.net" = {
         addSSL = true;
    #    enableACME = true;
-        sslCertificate = "/etc/ssl/biscotty.online2.crt";
-        sslCertificateKey = "/etc/ssl/biscotty.online2.key";
+        sslCertificate = "/etc/ssl/www.biscotty4.net.crt";
+        sslCertificateKey = "/etc/ssl/www.biscotty4.net.key";
         root = "/var/lib/www/biscotty.online";
-        locations."/" = {
-          proxyPass = "http://localhost:3000";
-          # proxyPass = "http://192.168.0.150:3000";
-          proxyWebsockets = true;
-        };
+        # locations."/" = {
+        #   proxyPass = "http://localhost:3000";
+        #   # proxyPass = "http://192.168.0.150:3000";
+        #   proxyWebsockets = true;
+        # };
       };
       #"nextcloud.biscotty.online" = {
       #  locations."/".proxyPass = "http://192.168.0.150:8080";
@@ -271,7 +230,10 @@
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
 
-  system.autoUpgrade.enable = true;
+  system.autoUpgrade = {
+    enable = true;
+    allowReboot = true;
+  };
   nix.settings.auto-optimise-store = true;
   nix.gc = {
     automatic = true;
@@ -279,8 +241,9 @@
     options = "--delete-older-than 10d";
   };
 
+  nixpkgs.config.allowUnfree = true;
   nix = {
-    package = pkgs.nixFlakes;
+    # package = pkgs.nixFlakes;
     extraOptions = ''
       experimental-features = nix-command flakes
     '';
