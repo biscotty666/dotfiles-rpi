@@ -22,6 +22,8 @@ in {
   ];
   programs = {
     neovim = {
+      withPython3 = true;
+      withRuby = false;
       extraConfig = ''
         set mouse=a
         syntax on

@@ -12,7 +12,7 @@
     ./vim.nix
     #./kdeconnect.nix
     ./fonts.nix
-    ./neovim
+    # ./neovim
   ];
 
   home.username = "biscotty";
@@ -21,7 +21,7 @@
   home.stateVersion = "23.11"; # Please read the comment before changing.
 
   home.packages = with pkgs; [
-
+neovim
   ];
 
   programs = {

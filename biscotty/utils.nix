@@ -6,7 +6,7 @@
     fd
     # Added for ranger previews
     mupdf
-    poppler_utils
+    poppler-utils
     exiftool
     atool
     libarchive

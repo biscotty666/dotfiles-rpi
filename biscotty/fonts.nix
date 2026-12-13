@@ -4,8 +4,7 @@
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
     noto-fonts
-    noto-fonts-cjk
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     liberation_ttf
     fira-code
     fira-code-symbols
@@ -13,13 +12,17 @@
     #google-fonts
     #dina-font
     font-awesome
-    ubuntu_font_family
+    ubuntu-classic
 #    powerline-fonts
     proggyfonts
-    (nerdfonts.override { fonts = [ 
-       "FantasqueSansMono" 
-       "FiraCode"
-       "DroidSansMono"
-     ]; })
+    nerd-fonts.noto 
+    nerd-fonts.roboto-mono
+    nerd-fonts.fira-code
+    nerd-fonts.mononoki
+    # (nerdfonts.override { fonts = [ 
+    #    "FantasqueSansMono" 
+    #    "FiraCode"
+    #    "DroidSansMono"
+    #  ]; })
   ];
 }

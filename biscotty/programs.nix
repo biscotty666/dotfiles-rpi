@@ -5,11 +5,13 @@
 
     git = {
       enable = true;
-      userName = "biscotty666";
-      userEmail = "biscotty666@gmail.com";
-      extraConfig = {
-        push = { autoSetupRemote = true; };
-      };
+    #   # settings = {
+    #   #   userName = "biscotty666";
+    #   # userEmail = "biscotty666@gmail.com";
+    #   };
+    #   # extraConfig = {
+    #   #   push = { autoSetupRemote = true; };
+    #   # };
     };
 
     fzf = {
@@ -19,7 +21,6 @@
 
     lsd = {
       enable = true;
-      enableAliases = true;
     };
 
     zellij = {
