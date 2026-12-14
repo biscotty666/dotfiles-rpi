@@ -16,7 +16,6 @@
     distrobox
     dive
     dnsutils
-    dropbox
     exiftool
     ffmpegthumbnailer
     gdu
