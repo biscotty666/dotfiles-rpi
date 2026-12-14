@@ -3,25 +3,25 @@
 {
   programs = {
 
-    git = {
-      enable = true;
-    #   # settings = {
-    #   #   userName = "biscotty666";
-    #   # userEmail = "biscotty666@gmail.com";
-    #   };
-    #   # extraConfig = {
-    #   #   push = { autoSetupRemote = true; };
-    #   # };
-    };
+    # git = {
+    #   enable = true;
+    # #   # settings = {
+    # #   #   userName = "biscotty666";
+    # #   # userEmail = "biscotty666@gmail.com";
+    # #   };
+    # #   # extraConfig = {
+    # #   #   push = { autoSetupRemote = true; };
+    # #   # };
+    # };
 
     fzf = {
       enable = true;
       enableZshIntegration = true;
     };
 
-    lsd = {
-      enable = true;
-    };
+    # lsd = {
+    #   enable = true;
+    # };
 
     zellij = {
       enable = true;

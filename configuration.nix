@@ -8,8 +8,12 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./cachix.nix
-      ./utilities.nix
+      ./nixos/cachix.nix
+      ./nixos/utilities.nix
+      ./nixos/lsp.nix
+      ./nixos/langs.nix
+      ./nixos/options.nix
+      ./nixos/zsh.nix
     ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)

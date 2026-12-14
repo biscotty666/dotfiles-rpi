@@ -2,14 +2,15 @@
 
 {
   imports = [
-    ./sh.nix
+    # ./sh.nix
     ./yazi.nix
-    ./packages.nix
+    # ./packages.nix
     ./programs.nix
     ./zsh.nix
-    ./utils.nix
+    ./utilities.nix
+    # ./utils.nix
 #    ./services.nix
-    ./vim.nix
+    # ./vim.nix
     #./kdeconnect.nix
     ./fonts.nix
     # ./neovim
