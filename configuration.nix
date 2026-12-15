@@ -83,6 +83,7 @@
   users.users.biscotty = {
     isNormalUser = true;
     extraGroups = [ "wheel" "docker" ]; # Enable ‘sudo’ for the user.
+    linger = true;
     packages = with pkgs; [
   #     firefox
   #     tree
@@ -192,8 +193,8 @@ ripgrep
     #};
   #};
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 9000 8080 5000 5173 3000 3001 80 443 ];
-  networking.firewall.allowedUDPPorts = [ 9000 8080 5000 5173 3000 3001 80 443 ];
+  networking.firewall.allowedTCPPorts = [ 8082 9000 8080 5000 5173 3000 3001 80 443 ];
+  networking.firewall.allowedUDPPorts = [ 8082 9000 8080 5000 5173 3000 3001 80 443 ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
   

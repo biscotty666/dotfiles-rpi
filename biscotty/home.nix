@@ -2,18 +2,12 @@
 
 {
   imports = [
-    # ./sh.nix
     ./yazi.nix
-    # ./packages.nix
     ./programs.nix
     ./zsh.nix
     ./utilities.nix
-    # ./utils.nix
-#    ./services.nix
-    # ./vim.nix
-    #./kdeconnect.nix
+    ./zellij.nix
     ./fonts.nix
-    # ./neovim
   ];
 
   home.username = "biscotty";

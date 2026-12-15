@@ -29,7 +29,7 @@ in
       syntaxHighlighting.enable = true;
       shellAliases = myAliases;
       loginExtra = ''
-        ${config.home.homeDirectory}/.local/bin/unlock-vaults.sh
+        # ${config.home.homeDirectory}/.local/bin/unlock-vaults.sh
       '';
       plugins = [
         {
